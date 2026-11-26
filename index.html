@@ -8,7 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,19 +22,25 @@
                             800: '#1e293b',
                             900: '#0f172a',
                         },
-                        navy: '#0B1B3D',
-                        'navy-light': '#1A2F5A',
-                        gold: '#D4AF37',
-                        'gold-light': '#E5C158',
+                        navy: {
+                            DEFAULT: '#0B1B3D',
+                            dark: '#07122B',
+                            light: '#1A2F5A'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E5C158',
+                            dark: '#A68241'
+                        },
                         accent: '#3B82F6'
                     },
                     fontFamily: {
-                        sans: ['Inter', 'Prompt', 'sans-serif'],
+                        sans: ['Inter', 'Prompt', 'Sarabun', 'sans-serif'],
                     },
                     boxShadow: {
                         'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-                        'hover': '0 20px 40px -5px rgba(0, 0, 0, 0.1)',
-                        'premium': '0 10px 30px -5px rgba(0, 0, 0, 0.2)'
+                        'hover': '0 20px 40px -5px rgba(0, 0, 0, 0.12)',
+                        'premium': '0 14px 34px -8px rgba(7, 18, 43, 0.35)'
                     }
                 }
             }
@@ -47,33 +53,38 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="text-slate-800 font-sans antialiased bg-slate-50">
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" id="navbar">
+<body class="text-slate-800 font-sans antialiased bg-slate-50 selection:bg-gold selection:text-navy-dark">
+    <!-- Navbar (Crisp Light Contrast Sticky Header) -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center cursor-pointer">
-                    <img src="logo.png" alt="OCTO NOTO Logo" class="h-10 w-auto object-contain">
-                </div>
+                <a href="#home" class="flex-shrink-0 flex items-center cursor-pointer group">
+                    <img src="logo.png" alt="OCTO NOTO Logo" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                </a>
                 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="nav-link text-gray-600 hover:text-navy font-medium transition-colors" data-i18n="nav_home">Home</a>
-                    <a href="#about" class="nav-link text-gray-600 hover:text-navy font-medium transition-colors" data-i18n="nav_about">About Us</a>
-                    <a href="#products" class="nav-link text-gray-600 hover:text-navy font-medium transition-colors" data-i18n="nav_products">Products & Services</a>
-                    <a href="#contact" class="nav-link text-gray-600 hover:text-navy font-medium transition-colors" data-i18n="nav_contact">Contact Us</a>
+                <div class="hidden md:flex items-center space-x-7">
+                    <a href="#home" class="nav-link text-slate-700 hover:text-navy font-semibold transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="nav-link text-slate-700 hover:text-navy font-semibold transition-colors" data-i18n="nav_about">About Us</a>
+                    <a href="#products" class="nav-link text-slate-700 hover:text-navy font-semibold transition-colors" data-i18n="nav_products">Products & Services</a>
+                    <a href="#contact" class="nav-link text-slate-700 hover:text-navy font-semibold transition-colors" data-i18n="nav_contact">Contact Us</a>
                     
                     <!-- Language Switcher -->
-                    <div class="flex items-center bg-gray-100 rounded-full p-1 border border-gray-200">
+                    <div class="flex items-center bg-slate-100 rounded-full p-1 border border-slate-200">
                         <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all active-lang" data-lang="en">EN</button>
-                        <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all text-gray-500" data-lang="th">TH</button>
+                        <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all text-slate-500" data-lang="th">TH</button>
                     </div>
+
+                    <a href="#contact" class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-bold text-navy-dark bg-gradient-to-r from-gold to-gold-light hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                        <span data-i18n="nav_quote">Get Quote</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1.5"></i>
+                    </a>
                 </div>
                 
                 <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-navy focus:outline-none">
+                    <button id="mobile-menu-btn" class="text-slate-700 hover:text-navy focus:outline-none p-2">
                         <i data-lucide="menu"></i>
                     </button>
                 </div>
@@ -81,245 +92,444 @@
         </div>
         
         <!-- Mobile Menu Panel -->
-        <div class="md:hidden hidden bg-white shadow-lg absolute w-full" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-navy hover:bg-gray-50" data-i18n="nav_home">Home</a>
-                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-navy hover:bg-gray-50" data-i18n="nav_about">About Us</a>
-                <a href="#products" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-navy hover:bg-gray-50" data-i18n="nav_products">Products & Services</a>
-                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-navy hover:bg-gray-50" data-i18n="nav_contact">Contact Us</a>
-                <div class="px-3 py-2 flex items-center space-x-2">
-                    <span class="text-sm font-medium text-gray-500">Language:</span>
-                    <button class="lang-btn-mobile text-sm font-semibold text-navy" data-lang="en">EN</button>
-                    <span class="text-gray-300">|</span>
-                    <button class="lang-btn-mobile text-sm font-semibold text-gray-500" data-lang="th">TH</button>
+        <div class="md:hidden hidden bg-white shadow-xl border-t border-slate-100 absolute w-full" id="mobile-menu">
+            <div class="px-4 pt-3 pb-5 space-y-2">
+                <a href="#home" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:text-navy hover:bg-slate-50" data-i18n="nav_home">Home</a>
+                <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:text-navy hover:bg-slate-50" data-i18n="nav_about">About Us</a>
+                <a href="#products" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:text-navy hover:bg-slate-50" data-i18n="nav_products">Products & Services</a>
+                <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:text-navy hover:bg-slate-50" data-i18n="nav_contact">Contact Us</a>
+                <div class="px-3 py-2 flex items-center space-x-3 border-t border-slate-100 mt-2 pt-3">
+                    <span class="text-sm font-medium text-slate-500">Language:</span>
+                    <button class="lang-btn-mobile text-sm font-bold text-navy" data-lang="en">EN</button>
+                    <span class="text-slate-300">|</span>
+                    <button class="lang-btn-mobile text-sm font-bold text-slate-500" data-lang="th">TH</button>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[90vh] bg-slate-900" style="background-image: url('modern-bg.png'); background-size: cover; background-position: center; background-attachment: fixed;">
-        <!-- Overlays for better text contrast -->
-        <div class="absolute inset-0 bg-slate-900/70 mix-blend-multiply"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/50 via-transparent to-slate-50"></div>
-        
+    <!-- 1. Hero Section (DARK NAVY + GOLD over Photorealistic Port Photography) -->
+    <section id="home" class="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden bg-navy-dark text-white">
+        <!-- Photorealistic Maritime Logistics Background -->
+        <img src="hero-photo.jpg" alt="Global Maritime Container Port Logistics" data-no-zoom="true" class="absolute inset-0 w-full h-full object-cover object-center opacity-45">
+        <!-- Directional Dark Navy Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#07122B]/95 via-[#0B1B3D]/85 to-[#07122B]/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#07122B] via-transparent to-[#07122B]/50"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="max-w-3xl animate-fade-in-up">
-                <span class="inline-block py-1 px-3 rounded-full bg-gold/10 text-gold font-semibold text-sm mb-6 tracking-wider uppercase border border-gold/20 shadow-sm backdrop-blur-sm">OCTO NOTO CO., LTD.</span>
-                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6 tracking-tight" data-i18n="hero_headline">
-                    Global Sourcing & <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-gold-light">Strategic Trading</span>
+                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-gold/15 text-gold font-bold text-xs sm:text-sm mb-6 tracking-widest uppercase border border-gold/40 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    <span>OCTO NOTO CO., LTD.</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6 tracking-tight" data-i18n="hero_headline">
+                    Global Sourcing & <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-amber-200 to-gold-light">Strategic Trading</span>
                 </h1>
-                <p class="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl font-light" data-i18n="hero_subhead">
+                <p class="text-lg sm:text-xl text-slate-200 mb-10 leading-relaxed max-w-2xl font-normal" data-i18n="hero_subhead">
                     Import, Export, and Domestic Industrial Solutions. Connecting businesses with high-quality global supply chains.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#products" class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-semibold rounded-lg text-slate-900 bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-white md:text-lg transition-all duration-300 shadow-premium hover:-translate-y-1" data-i18n="hero_cta">
-                        Explore Our Solutions
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-xl text-navy-dark bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-white transition-all duration-300 shadow-xl hover:-translate-y-1">
+                        <span data-i18n="hero_cta">Explore Our Solutions</span>
+                        <i data-lucide="arrow-down" class="w-5 h-5 ml-2"></i>
+                    </a>
+                    <a href="#contact" class="inline-flex justify-center items-center px-8 py-4 text-base font-bold rounded-xl text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
+                        <span data-i18n="hero_cta_secondary">Request a Quote</span>
+                        <i data-lucide="mail" class="w-5 h-5 ml-2 text-gold"></i>
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- About Us Section -->
-    <section id="about" class="py-20 bg-white/90 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-base text-gold font-semibold tracking-wide uppercase">About Us</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-navy sm:text-4xl" data-i18n="about_title">
-                    About OCTO NOTO
-                </p>
-                <p class="mt-4 max-w-2xl text-lg text-gray-500 mx-auto" data-i18n="about_desc">
-                    A premier Thai-based trading house specializing in technical sourcing, quality control, and international supply chain management. We act as a strategic partner to ensure our clients get the right product for their specific application.
-                </p>
-            </div>
-
-            <div class="mt-10">
-                <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                    
-                    <!-- Value 1 -->
-                    <div class="pt-6 group">
-                        <div class="flow-root bg-white rounded-xl px-6 pb-8 h-full transition-all duration-300 hover:shadow-premium hover:-translate-y-2 border border-slate-200">
-                            <div class="-mt-6">
-                                <div class="inline-flex items-center justify-center p-3 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg group-hover:from-gold group-hover:to-gold-light transition-all duration-300">
-                                    <i data-lucide="search" class="text-white w-6 h-6"></i>
-                                </div>
-                                <h3 class="mt-8 text-xl font-bold text-slate-900 tracking-tight" data-i18n="val_1_title">Technical Sourcing</h3>
-                                <p class="mt-3 text-base text-gray-500" data-i18n="val_1_desc">
-                                    Consultation to find the exact match.
-                                </p>
-                            </div>
-                        </div>
+            <!-- Modern Glass Capability Strip -->
+            <div class="mt-14 lg:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-colors">
+                    <div class="p-2.5 rounded-xl bg-gold/20 text-gold shrink-0">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
                     </div>
-
-                    <!-- Value 2 -->
-                    <div class="pt-6 group">
-                        <div class="flow-root bg-white rounded-xl px-6 pb-8 h-full transition-all duration-300 hover:shadow-premium hover:-translate-y-2 border border-slate-200">
-                            <div class="-mt-6">
-                                <div class="inline-flex items-center justify-center p-3 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg group-hover:from-gold group-hover:to-gold-light transition-all duration-300">
-                                    <i data-lucide="shield-check" class="text-white w-6 h-6"></i>
-                                </div>
-                                <h3 class="mt-8 text-xl font-bold text-slate-900 tracking-tight" data-i18n="val_2_title">Quality First</h3>
-                                <p class="mt-3 text-base text-gray-500" data-i18n="val_2_desc">
-                                    Rigorous supplier vetting and quality control.
-                                </p>
-                            </div>
-                        </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base" data-i18n="hero_stat1_title">Global Sourcing</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hero_stat1_desc">Import, Export & Domestic Supply</p>
                     </div>
-
-                    <!-- Value 3 -->
-                    <div class="pt-6 group">
-                        <div class="flow-root bg-white rounded-xl px-6 pb-8 h-full transition-all duration-300 hover:shadow-premium hover:-translate-y-2 border border-slate-200">
-                            <div class="-mt-6">
-                                <div class="inline-flex items-center justify-center p-3 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg group-hover:from-gold group-hover:to-gold-light transition-all duration-300">
-                                    <i data-lucide="handshake" class="text-white w-6 h-6"></i>
-                                </div>
-                                <h3 class="mt-8 text-xl font-bold text-slate-900 tracking-tight" data-i18n="val_3_title">Strategic Partner</h3>
-                                <p class="mt-3 text-base text-gray-500" data-i18n="val_3_desc">
-                                    Long-term value, reliability, and transparent pricing.
-                                </p>
-                            </div>
-                        </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-colors">
+                    <div class="p-2.5 rounded-xl bg-gold/20 text-gold shrink-0">
+                        <i data-lucide="file-check-2" class="w-6 h-6"></i>
                     </div>
-
+                    <div>
+                        <h3 class="font-bold text-white text-base" data-i18n="hero_stat2_title">Verified Standards</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hero_stat2_desc">COA, MSDS, TDS & Lab Reports</p>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-colors">
+                    <div class="p-2.5 rounded-xl bg-gold/20 text-gold shrink-0">
+                        <i data-lucide="plane" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base" data-i18n="hero_stat3_title">Fast DDP Logistics</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hero_stat3_desc">Air & Sea Direct Freight</p>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex items-start gap-4 hover:border-gold/50 transition-colors">
+                    <div class="p-2.5 rounded-xl bg-gold/20 text-gold shrink-0">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base" data-i18n="hero_stat4_title">Custom OEM & Die-Cut</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="hero_stat4_desc">Made-to-Order Specifications</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Products & Services Section -->
-    <section id="products" class="py-20 bg-white">
+    <!-- 2. About Us Section (CRISP LIGHT CONTRAST SECTION) -->
+    <section id="about" class="py-24 bg-slate-50 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-base text-gold font-semibold tracking-wide uppercase">Our Offerings</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl" data-i18n="prod_title">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left: Photorealistic Quality Control Photography -->
+                <div class="lg:col-span-5 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative">
+                        <img src="about-photo.jpg" alt="Industrial Quality Control Inspection" data-no-zoom="true" class="w-full h-[380px] sm:h-[440px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 bg-navy-dark/90 backdrop-blur-md border border-gold/40 rounded-2xl p-4 flex items-center gap-3 shadow-lg">
+                            <div class="p-2.5 rounded-xl bg-gold text-navy-dark shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-white font-bold text-sm sm:text-base" data-i18n="about_badge">Precision QC & Technical Sourcing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content & Bold Value Pillars -->
+                <div class="lg:col-span-7">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold-dark bg-amber-100/80 px-3.5 py-1.5 rounded-full mb-4" data-i18n="about_eyebrow">About Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-navy-dark mb-5" data-i18n="about_title">
+                        About OCTO NOTO
+                    </h2>
+                    <p class="text-lg text-slate-600 leading-relaxed mb-10" data-i18n="about_desc">
+                        A premier Thai-based trading house specializing in technical sourcing, quality control, and international supply chain management. We act as a strategic partner to ensure our clients get the right product for their specific application.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <!-- Value 1 -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 border-t-4 border-t-navy hover:border-t-gold hover:-translate-y-1.5 transition-all duration-300">
+                            <div class="inline-flex items-center justify-center p-3 bg-navy text-gold rounded-xl mb-4 shadow-sm">
+                                <i data-lucide="search" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-dark mb-2" data-i18n="val_1_title">Technical Sourcing</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="val_1_desc">
+                                Consultation to find the exact match.
+                            </p>
+                        </div>
+
+                        <!-- Value 2 -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 border-t-4 border-t-gold hover:-translate-y-1.5 transition-all duration-300">
+                            <div class="inline-flex items-center justify-center p-3 bg-navy text-gold rounded-xl mb-4 shadow-sm">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-dark mb-2" data-i18n="val_2_title">Quality First</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="val_2_desc">
+                                Rigorous supplier vetting and quality control.
+                            </p>
+                        </div>
+
+                        <!-- Value 3 -->
+                        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 border-t-4 border-t-navy hover:border-t-gold hover:-translate-y-1.5 transition-all duration-300">
+                            <div class="inline-flex items-center justify-center p-3 bg-navy text-gold rounded-xl mb-4 shadow-sm">
+                                <i data-lucide="handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-dark mb-2" data-i18n="val_3_title">Strategic Partner</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed" data-i18n="val_3_desc">
+                                Long-term value, reliability, and transparent pricing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Products & Services Section (DARK NAVY + GOLD SHOWCASE — ALWAYS VISIBLE!) -->
+    <section id="products" class="py-24 bg-navy-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold bg-gold/15 border border-gold/30 px-4 py-1.5 rounded-full mb-4" data-i18n="prod_eyebrow">Our Offerings</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4" data-i18n="prod_title">
                     Products & Services
+                </h2>
+                <p class="text-lg text-slate-300" data-i18n="prod_subtitle">
+                    Comprehensive industrial materials, precision components, and inhouse brands ready for immediate sourcing and OEM customization.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Group 1: Industrial -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col transition-all duration-300">
-                    <div class="h-64 w-full relative overflow-hidden group cursor-pointer" onclick="document.getElementById('industrial-items').classList.toggle('hidden')">
-                        <img src="industrial-cover.png" alt="Industrial Solutions" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-slate-900/20 transition-colors flex items-center justify-center">
-                            <h3 class="text-3xl font-bold text-white tracking-wide" data-i18n="prod_group_industrial">Industrial Solutions</h3>
-                        </div>
-                    </div>
-                    <!-- Industrial Items -->
-                    <div id="industrial-items" class="p-6 hidden bg-white">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Product 1 -->
-                            <a href="product-vci.html" class="p-4 border border-slate-100 rounded-lg hover:border-gold transition-colors flex items-start gap-3 group">
-                                <div class="text-slate-900 group-hover:text-gold transition-colors shrink-0">
-                                    <i data-lucide="package" class="w-5 h-5"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-gold transition-colors" data-i18n="prod_1">Anti-Rust Packaging (VCI) & ESD Materials</h4>
-                            </a>
-                            <!-- Product 2 -->
-                            <a href="product-packaging.html" class="p-4 border border-slate-100 rounded-lg hover:border-gold transition-colors flex items-start gap-3 group cursor-pointer block">
-                                <div class="text-slate-900 group-hover:text-gold transition-colors shrink-0 mt-1">
-                                    <i data-lucide="box" class="w-5 h-5"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-gold transition-colors" data-i18n="prod_2">Packing Materials & Cartons</h4>
-                            </a>
-                            <!-- Product 3 -->
-                            <a href="product-oring.html" class="p-4 border border-slate-100 rounded-lg hover:border-gold transition-colors flex items-start gap-3 group cursor-pointer block">
-                                <div class="text-slate-900 group-hover:text-gold transition-colors shrink-0 mt-1">
-                                    <i data-lucide="circle-dashed" class="w-5 h-5"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-gold transition-colors" data-i18n="prod_3">Industrial O-Rings, Gaskets, & Seals</h4>
-                            </a>
-                            <!-- Product 4 -->
-                            <a href="product-wire.html" class="p-4 border border-slate-100 rounded-lg hover:border-gold transition-colors flex items-start gap-3 group cursor-pointer block">
-                                <div class="text-slate-900 group-hover:text-gold transition-colors shrink-0 mt-1">
-                                    <i data-lucide="zap" class="w-5 h-5"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-gold transition-colors" data-i18n="prod_4">Wire Harnesses, Power Cords, & EV Chargers</h4>
-                            </a>
-                            <!-- Product 5 -->
-                            <a href="product-chemical.html" class="p-4 border border-slate-100 rounded-lg hover:border-gold transition-colors flex items-start gap-3 group cursor-pointer block">
-                                <div class="text-slate-900 group-hover:text-gold transition-colors shrink-0 mt-1">
-                                    <i data-lucide="flask-conical" class="w-5 h-5"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-gold transition-colors" data-i18n="prod_5">Industrial & Lab Chemicals</h4>
-                            </a>
-                            <!-- Product 7 -->
-                            <a href="product-motor.html" class="p-4 border border-slate-100 rounded-lg hover:border-gold transition-colors flex items-start gap-3 group cursor-pointer block">
-                                <div class="text-slate-900 group-hover:text-gold transition-colors shrink-0 mt-1">
-                                    <i data-lucide="cpu" class="w-5 h-5"></i>
-                                </div>
-                                <h4 class="text-sm font-bold text-slate-900 group-hover:text-gold transition-colors" data-i18n="prod_7">Motor & Drive</h4>
-                            </a>
-                        </div>
-                    </div>
+            <!-- Industrial Solutions Banner -->
+            <div class="rounded-3xl overflow-hidden border border-white/15 bg-navy/80 shadow-2xl mb-10 grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-6 h-64 lg:h-72 relative overflow-hidden">
+                    <img src="industrial-photo.jpg" alt="Industrial Manufacturing Facility" data-no-zoom="true" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent to-navy/80 hidden lg:block"></div>
                 </div>
-
-                <!-- Group 2: Inhouse Brand -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col transition-all duration-300">
-                    <div class="h-64 w-full relative overflow-hidden group cursor-pointer" onclick="document.getElementById('inhouse-items').classList.toggle('hidden')">
-                        <img src="food-industry-cover.png" alt="Inhouse Brands" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-slate-900/20 transition-colors flex items-center justify-center">
-                            <h3 class="text-3xl font-bold text-white tracking-wide" data-i18n="prod_group_inhouse">Inhouse Brands</h3>
-                        </div>
+                <div class="lg:col-span-6 p-8 lg:p-10">
+                    <div class="inline-flex items-center gap-2 text-gold text-xs font-bold uppercase tracking-widest mb-3">
+                        <i data-lucide="factory" class="w-4 h-4"></i>
+                        <span>01 — INDUSTRIAL</span>
                     </div>
-                    <!-- Inhouse Items -->
-                    <div id="inhouse-items" class="p-6 hidden bg-white">
-                        <div class="flex flex-col items-center justify-center py-6">
-                            <img src="inhouse-brand.jpg" alt="The White Ivory Inhouse Brand" class="w-full max-w-[200px] object-contain">
-                            <div class="mt-4 text-center">
-                                <h4 class="text-lg font-bold text-slate-900" data-i18n="inhouse_prod_1">The White Ivory (Coming Soon)</h4>
-                            </div>
-                        </div>
-                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3" data-i18n="prod_group_industrial">Industrial Solutions</h3>
+                    <p class="text-slate-300 leading-relaxed" data-i18n="prod_group_industrial_desc">
+                        7 specialized industrial product lines engineered for manufacturing, EV, electronics, and heavy machinery.
+                    </p>
                 </div>
             </div>
 
-            <!-- Catalogue Section -->
-            <div class="mt-16 bg-slate-50 rounded-2xl border border-slate-200 shadow-sm p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-                <div class="flex-1 text-center md:text-left">
-                    <h3 class="text-2xl font-bold text-slate-900 mb-4" data-i18n="catalogue_title">Download Catalogue</h3>
-                    <p class="text-slate-600 mb-6 max-w-lg mx-auto md:mx-0" data-i18n="catalogue_desc">Scan the QR code or click the button below to view our full product catalogue.</p>
-                    <a href="https://drive.google.com/drive/folders/1hnGIj67NfOgBIHSMUEs0pDpQMyugdyUQ?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-slate-900 bg-gold hover:bg-gold-light transition-colors shadow-premium hover:shadow-lg">
-                        <i data-lucide="download" class="w-5 h-5 mr-2"></i>
+            <!-- All 7 Industrial Solutions Cards (Immediately Visible — No Toggle!) -->
+            <div id="industrial-items" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <!-- Product 1 -->
+                <a href="product-vci.html" class="card-dark-modern rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="vci-product.jpg" alt="Anti-Rust Packaging (VCI) & ESD Materials" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="package" class="w-3.5 h-3.5"></i>
+                            <span>01</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2" data-i18n="prod_1">Anti-Rust Packaging (VCI) & ESD Materials</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prod_1_sub">VCI Bags, Papers, Anti-Static Bags & Anti-Rust Oils</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 2 -->
+                <a href="product-packaging.html" class="card-dark-modern rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="packaging-product.jpg" alt="Packing Materials & Cartons" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="box" class="w-3.5 h-3.5"></i>
+                            <span>02</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2" data-i18n="prod_2">Packing Materials & Cartons</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prod_2_sub">Custom Die-Cut Boxes, Logo Printing & Stretch Film</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 3 -->
+                <a href="product-oring.html" class="card-dark-modern rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="oring-product.jpg" alt="Industrial O-Rings, Gaskets, & Seals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="circle-dashed" class="w-3.5 h-3.5"></i>
+                            <span>03</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2" data-i18n="prod_3">Industrial O-Rings, Gaskets, & Seals</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prod_3_sub">NBR, Viton, EPDM, Silicone & Hydraulic Seals</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 4 -->
+                <a href="product-wire.html" class="card-dark-modern rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="wire-1.jpg" alt="Wire Harnesses, Power Cords, & EV Chargers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            <span>04</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2" data-i18n="prod_4">Wire Harnesses, Power Cords, & EV Chargers</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prod_4_sub">Automotive-Grade Harnesses, Appliances & EV Systems</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 5 -->
+                <a href="product-chemical.html" class="card-dark-modern rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="chemical-1.jpg" alt="Industrial & Lab Chemicals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                            <span>05</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2" data-i18n="prod_5">Industrial & Lab Chemicals</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prod_5_sub">Industrial, Lab, Medical Grade & OEM Formulations</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 6 (Motor & Drive) -->
+                <a href="product-motor.html" class="card-dark-modern rounded-2xl overflow-hidden flex flex-col group">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        <img src="motor-cover.png" alt="Motor & Drive" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                            <span>06</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2" data-i18n="prod_7">Motor & Drive</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="prod_7_sub">Canworld VFD Inverters (Exclusive Distributor, 18-Mo Warranty)</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Product 7 (High Temperature Tape & Electrical Insulation — Featured Wide Row) -->
+                <a href="product-tape.html" class="card-dark-modern rounded-2xl overflow-hidden sm:col-span-2 lg:col-span-3 flex flex-col md:flex-row group">
+                    <div class="relative md:w-5/12 h-56 md:h-auto overflow-hidden bg-slate-900 shrink-0">
+                        <img src="high-temp-tape.png" alt="High Temperature Tape & Electrical Insulation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-dark/90 border border-gold/40 text-gold text-xs font-bold backdrop-blur-sm flex items-center gap-1.5">
+                            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                            <span>07</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100 pointer-events-none">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-white group-hover:text-gold transition-colors mb-3" data-i18n="prod_9">High Temperature Tape & Electrical Insulation</h4>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed" data-i18n="prod_9_sub">Kapton, Formex, Rogers Poron, Nomex & Custom Die-Cut</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-gold font-semibold text-sm">
+                            <span data-i18n="view_details">View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Inhouse Brands Spotlight (Immediately Visible!) -->
+            <div id="inhouse-items" class="rounded-3xl overflow-hidden border border-gold/30 bg-gradient-to-br from-[#0B1B3D] to-[#11244E] shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="lg:col-span-6 h-72 lg:h-full min-h-[280px] relative overflow-hidden">
+                    <img src="food-photo.jpg" alt="Food Industry Packaging & Quality Assurance" data-no-zoom="true" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#0B1B3D]/80 hidden lg:block"></div>
+                </div>
+                <div class="lg:col-span-6 p-8 lg:p-12 flex flex-col sm:flex-row items-center gap-8">
+                    <div class="shrink-0 bg-white p-3 rounded-2xl shadow-xl border-2 border-gold/40">
+                        <img src="inhouse-brand.jpg" alt="The White Ivory Inhouse Brand" class="w-36 h-36 sm:w-44 sm:h-44 object-contain rounded-xl">
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <div class="inline-flex items-center gap-2 text-gold text-xs font-bold uppercase tracking-widest mb-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span data-i18n="prod_group_inhouse">Inhouse Brands</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-2" data-i18n="inhouse_prod_1">The White Ivory (Coming Soon)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed" data-i18n="inhouse_desc">
+                            Our upcoming signature inhouse brand currently in final development—crafted with stringent quality assurance and modern food-grade packaging standards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Download Catalogue Section (CRISP LIGHT CONTRAST SECTION) -->
+    <section class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-navy-dark via-navy to-[#162C5B] rounded-3xl shadow-2xl border border-gold/30 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-10 relative overflow-hidden">
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+                <div class="flex-1 text-center md:text-left relative z-10">
+                    <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold bg-gold/15 border border-gold/30 px-3.5 py-1 rounded-full mb-4" data-i18n="catalogue_eyebrow">Product Reference</span>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white mb-4" data-i18n="catalogue_title">Download Catalogue</h3>
+                    <p class="text-slate-200 text-lg mb-8 max-w-xl mx-auto md:mx-0" data-i18n="catalogue_desc">Scan the QR code or click the button below to view our full product catalogue.</p>
+                    <a href="https://drive.google.com/drive/folders/1hnGIj67NfOgBIHSMUEs0pDpQMyugdyUQ?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-navy-dark bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-white transition-all shadow-xl hover:-translate-y-0.5">
+                        <i data-lucide="download" class="w-5 h-5 mr-2.5"></i>
                         <span data-i18n="catalogue_btn">Download via Google Drive</span>
                     </a>
                 </div>
-                <div class="shrink-0 bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center">
-                    <img src="catalogue-qr.jpg" alt="Catalogue QR Code" class="w-48 h-48 object-contain">
+                <div class="shrink-0 bg-white p-4 rounded-2xl border-4 border-gold/60 shadow-2xl flex flex-col items-center relative z-10">
+                    <img src="catalogue-qr.jpg" alt="Catalogue QR Code" class="w-44 h-44 sm:w-48 sm:h-48 object-contain">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-slate-900 backdrop-blur-md text-white relative overflow-hidden border-t border-white/10">
+    <!-- 5. Contact Section (DARK NAVY + GOLD) -->
+    <section id="contact" class="py-24 bg-navy-dark text-white relative overflow-hidden">
         <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold opacity-10 blur-3xl pointer-events-none"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-base text-gold font-semibold tracking-wide uppercase" data-i18n="contact_title">Contact Us</h2>
-                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold bg-gold/15 border border-gold/30 px-4 py-1.5 rounded-full mb-4" data-i18n="contact_title">Contact Us</span>
+                <p class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="contact_heading">
                     Get In Touch
                 </p>
             </div>
 
-            <div class="flex flex-col lg:flex-row bg-white/5 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            <div class="flex flex-col lg:flex-row bg-white/5 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
                 
                 <!-- Left: Contact Info -->
-                <div class="p-10 lg:w-1/2 flex flex-col justify-center">
-                    <h3 class="text-2xl font-bold mb-8 text-gold" data-i18n="contact_company">OCTO NOTO CO., LTD.</h3>
+                <div class="p-8 sm:p-10 lg:w-1/2 flex flex-col justify-center">
+                    <h3 class="text-2xl font-extrabold mb-8 text-gold" data-i18n="contact_company">OCTO NOTO CO., LTD.</h3>
                     
                     <div class="space-y-6">
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 mt-1">
-                                <i data-lucide="map-pin" class="text-gold"></i>
+                            <div class="flex-shrink-0 mt-1 p-2 rounded-lg bg-gold/15 text-gold">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
                             </div>
                             <div class="ml-4">
-                                <p class="text-lg text-gray-300 leading-relaxed" data-i18n="contact_address">
+                                <p class="text-base sm:text-lg text-slate-200 leading-relaxed" data-i18n="contact_address">
                                     88/206 Grande Pleno Suksawat-Rama 3, Pracha Uthit 54, Thung Khru District, Bangkok 10140, Thailand
                                 </p>
-                                <a href="https://maps.app.goo.gl/jbrEDKuJkbE7n7KQA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-2 text-gold hover:text-white transition-colors text-sm font-medium">
+                                <a href="https://maps.app.goo.gl/jbrEDKuJkbE7n7KQA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-2 text-gold hover:text-white transition-colors text-sm font-semibold">
                                     <span data-i18n="open_maps">Open in Google Maps</span>
                                     <i data-lucide="external-link" class="w-4 h-4 ml-1"></i>
                                 </a>
@@ -327,56 +537,56 @@
                         </div>
 
                         <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <i data-lucide="smartphone" class="text-gold"></i>
+                            <div class="flex-shrink-0 p-2 rounded-lg bg-gold/15 text-gold">
+                                <i data-lucide="smartphone" class="w-5 h-5"></i>
                             </div>
-                            <div class="ml-4 text-lg text-gray-300">
+                            <div class="ml-4 text-base sm:text-lg text-slate-200">
                                 +66 64 262 4178
                             </div>
                         </div>
 
                         <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <i data-lucide="phone" class="text-gold"></i>
+                            <div class="flex-shrink-0 p-2 rounded-lg bg-gold/15 text-gold">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
                             </div>
-                            <div class="ml-4 text-lg text-gray-300">
+                            <div class="ml-4 text-base sm:text-lg text-slate-200">
                                 +66 2 292 2000
                             </div>
                         </div>
 
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 mt-1">
-                                <i data-lucide="mail" class="text-gold"></i>
+                            <div class="flex-shrink-0 mt-1 p-2 rounded-lg bg-gold/15 text-gold">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
                             </div>
-                            <div class="ml-4 text-lg text-gray-300 space-y-1">
+                            <div class="ml-4 text-base sm:text-lg text-slate-200 space-y-1">
                                 <div><a href="mailto:sales@octonoto.com" class="hover:text-gold transition-colors">sales@octonoto.com</a></div>
                                 <div><a href="mailto:octonotosales@gmail.com" class="hover:text-gold transition-colors">octonotosales@gmail.com</a></div>
                             </div>
                         </div>
 
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 mt-1">
-                                <i data-lucide="message-circle" class="text-gold"></i>
+                            <div class="flex-shrink-0 mt-1 p-2 rounded-lg bg-gold/15 text-gold">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
                             </div>
-                            <div class="ml-4 flex flex-col text-lg text-gray-300">
-                                <div>LINE Official: <span class="text-gold font-medium hover:text-gold-light cursor-pointer transition-colors">@585mnerr</span></div>
+                            <div class="ml-4 flex flex-col text-base sm:text-lg text-slate-200">
+                                <div>LINE Official: <span class="text-gold font-bold">@585mnerr</span></div>
                                 <img src="line-qr.jpg" alt="LINE QR Code @585mnerr" class="w-32 h-32 mt-3 rounded-xl border-4 border-white shadow-lg object-contain bg-white hover:scale-105 transition-transform duration-300">
                             </div>
                         </div>
 
                         <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <i data-lucide="file-text" class="text-gold"></i>
+                            <div class="flex-shrink-0 p-2 rounded-lg bg-gold/15 text-gold">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
                             </div>
-                            <div class="ml-4 text-lg text-gray-300">
+                            <div class="ml-4 text-base sm:text-lg text-slate-200">
                                 Tax ID: 0105569088996
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Contact Form -->
-                <div class="lg:w-1/2 min-h-[400px] bg-white relative p-8 lg:p-10 flex flex-col justify-center border-t lg:border-t-0 lg:border-l border-white/10 rounded-b-3xl lg:rounded-bl-none lg:rounded-r-3xl">
+                <!-- Right: Contact Form (Crisp Light Contrast Form Card) -->
+                <div class="lg:w-1/2 min-h-[400px] bg-white relative p-8 lg:p-10 flex flex-col justify-center">
                     <form id="contact-form" class="space-y-4">
                         <input type="hidden" name="access_key" value="6da54897-d2b4-43b6-9a87-cffd19a9fb50">
                         <input type="hidden" name="subject" value="New Submission from OCTO NOTO Landing Page">
@@ -389,39 +599,39 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label for="name" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_name_label">Full Name <span class="text-red-500">*</span></label>
-                                <input type="text" name="name" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_name_placeholder">
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="form_name_label">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" name="name" id="name" required class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_name_placeholder">
                             </div>
                             <div>
-                                <label for="company" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_company_label">Company Name</label>
-                                <input type="text" name="company" id="company" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_company_placeholder">
+                                <label for="company" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="form_company_label">Company Name</label>
+                                <input type="text" name="company" id="company" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_company_placeholder">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_email_label">Email Address <span class="text-red-500">*</span></label>
-                                <input type="email" name="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_email_placeholder">
+                                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="form_email_label">Email Address <span class="text-red-500">*</span></label>
+                                <input type="email" name="email" id="email" required class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_email_placeholder">
                             </div>
                             <div>
-                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_phone_label">Phone Number</label>
-                                <input type="tel" name="phone" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_phone_placeholder">
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="form_phone_label">Phone Number</label>
+                                <input type="tel" name="phone" id="phone" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_phone_placeholder">
                             </div>
                         </div>
 
                         <div>
-                            <label for="subject-field" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_subject_label">Subject</label>
-                            <input type="text" name="subject_inquiry" id="subject-field" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_subject_placeholder">
+                            <label for="subject-field" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="form_subject_label">Subject</label>
+                            <input type="text" name="subject_inquiry" id="subject-field" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800" data-i18n="form_subject_placeholder">
                         </div>
 
                         <div>
-                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_message_label">Message / Inquiry <span class="text-red-500">*</span></label>
-                            <textarea name="message" id="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800 resize-none" data-i18n="form_message_placeholder"></textarea>
+                            <label for="message" class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="form_message_label">Message / Inquiry <span class="text-red-500">*</span></label>
+                            <textarea name="message" id="message" rows="4" required class="w-full px-4 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold outline-none transition-colors text-slate-800 resize-none" data-i18n="form_message_placeholder"></textarea>
                         </div>
 
-                        <button type="submit" id="submit-btn" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg flex justify-center items-center gap-2 mt-2">
+                        <button type="submit" id="submit-btn" class="w-full bg-navy hover:bg-navy-light text-white font-bold py-3.5 px-5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl flex justify-center items-center gap-2 mt-2">
                             <span data-i18n="form_submit">Send Message</span>
-                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <i data-lucide="send" class="w-4 h-4 text-gold"></i>
                         </button>
                     </form>
 
@@ -440,7 +650,7 @@
             </div>
 
             <!-- Google Map Embed -->
-            <div class="mt-12 bg-white/5 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/10 shadow-2xl p-2 h-96 lg:h-[400px]">
+            <div class="mt-12 bg-white/5 backdrop-blur-sm rounded-3xl overflow-hidden border border-white/15 shadow-2xl p-2 h-96 lg:h-[400px]">
                 <iframe 
                     src="https://maps.google.com/maps?q=13.6360728,100.4933795&t=&z=16&ie=UTF8&iwloc=&output=embed" 
                     width="100%" 
@@ -455,12 +665,12 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 py-8 border-t border-white/5">
+    <footer class="bg-[#040B1A] py-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-4 md:mb-0 bg-white/90 p-2 rounded-lg">
+            <div class="mb-4 md:mb-0 bg-white px-3 py-1.5 rounded-xl shadow-sm">
                 <img src="logo.png" alt="OCTO NOTO Logo" class="h-8 w-auto object-contain">
             </div>
-            <p class="text-gray-400 text-sm" data-i18n="footer_copy">
+            <p class="text-slate-400 text-sm" data-i18n="footer_copy">
                 &copy; 2026 OCTO NOTO CO., LTD. All Rights Reserved.
             </p>
         </div>

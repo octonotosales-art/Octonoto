@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="น้ำมันกันสนิม, น้ำยากันสนิม, น้ำยาล้างสนิมไม่มีกลิ่น, น้ำยาล้างคราบน้ำมันอุตสาหกรรม, น้ำยาอัลตราโซนิก, VCI Oil, Anti-Rust Oil, VCI Packaging, ESD">
     <title data-i18n="vci_page_title">บรรจุภัณฑ์กันสนิมและอุปกรณ์ป้องกันไฟฟ้าสถิต | OCTO NOTO</title>
     <!-- Tailwind CSS (CDN for standalone prototype) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -11,9 +12,14 @@
             theme: {
                 extend: {
                     colors: {
+                        navy: {
+                            DEFAULT: '#0B1B3D',
+                            dark: '#07122B',
+                            light: '#1A2F5A'
+                        },
                         gold: {
-                            DEFAULT: '#C5A059',
-                            light: '#D4B87C',
+                            DEFAULT: '#D4AF37',
+                            light: '#E5C158',
                             dark: '#A68241'
                         }
                     },
@@ -24,7 +30,7 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Custom Styles (for language buttons if any) -->
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -32,10 +38,10 @@
         body { font-family: 'Inter', 'Sarabun', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold selection:text-navy-dark">
 
     <!-- Navbar -->
-    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" id="navbar">
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
@@ -46,40 +52,43 @@
                 </div>
                 
                 <div class="flex items-center space-x-6">
-                    <a href="index.html" class="text-slate-600 hover:text-gold transition-colors font-medium flex items-center gap-2">
+                    <a href="index.html" class="text-slate-700 hover:text-navy transition-colors font-semibold flex items-center gap-2">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         <span data-i18n="back_home">กลับสู่หน้าหลัก</span>
                     </a>
                     
                     <!-- Language Switcher -->
-                    <div class="flex items-center bg-gray-100 rounded-full p-1 border border-gray-200">
+                    <div class="flex items-center bg-slate-100 rounded-full p-1 border border-slate-200">
                         <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all active-lang" data-lang="en">EN</button>
-                        <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all text-gray-500" data-lang="th">TH</button>
+                        <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all text-slate-500" data-lang="th">TH</button>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="pt-32 pb-20">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Header -->
-            <div class="mb-12 text-center">
-                <div class="inline-flex items-center justify-center p-4 bg-slate-100 rounded-full mb-6">
-                    <i data-lucide="package" class="w-10 h-10 text-gold"></i>
-                </div>
-                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-6" data-i18n="vci_title">
-                    โซลูชันบรรจุภัณฑ์กันสนิม ถุง VCI และวัสดุป้องกันไฟฟ้าสถิตมาตรฐานอุตสาหกรรม
-                </h1>
-                <p class="text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto" data-i18n="vci_intro">
-                    เราคือผู้เชี่ยวชาญด้านบรรจุภัณฑ์ป้องกันการกัดกร่อนและสนิมสำหรับภาคอุตสาหกรรม คัดสรรวัตถุดิบและ Master Roll เกรดพรีเมียมนำเข้าจากต่างประเทศ พร้อมให้บริการตัดแต่งตามขนาดและรูปแบบที่ลูกค้าต้องการ (Made-to-Order) เพื่อการปกป้องชิ้นส่วนโลหะและอิเล็กทรอนิกส์อย่างมีประสิทธิภาพสูงสุด
-                </p>
+    <!-- Dark Navy Hero Banner -->
+    <section class="bg-navy-dark text-white pt-32 pb-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center justify-center p-4 bg-gold/15 border border-gold/40 rounded-2xl mb-6">
+                <i data-lucide="package" class="w-10 h-10 text-gold"></i>
             </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-6" data-i18n="vci_title">
+                โซลูชันบรรจุภัณฑ์กันสนิม ถุง VCI และวัสดุป้องกันไฟฟ้าสถิตมาตรฐานอุตสาหกรรม
+            </h1>
+            <p class="text-lg text-slate-200 leading-relaxed max-w-3xl mx-auto" data-i18n="vci_intro">
+                เราคือผู้เชี่ยวชาญด้านบรรจุภัณฑ์ป้องกันการกัดกร่อนและสนิมสำหรับภาคอุตสาหกรรม คัดสรรวัตถุดิบและ Master Roll เกรดพรีเมียมนำเข้าจากต่างประเทศ พร้อมให้บริการตัดแต่งตามขนาดและรูปแบบที่ลูกค้าต้องการ (Made-to-Order) เพื่อการปกป้องชิ้นส่วนโลหะและอิเล็กทรอนิกส์อย่างมีประสิทธิภาพสูงสุด
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="-mt-12 pb-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <!-- Products & Services Types -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12 mb-12">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 md:p-12 mb-12">
                 <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-gold pl-4 mb-8" data-i18n="vci_types_title">ประเภทผลิตภัณฑ์และบริการของเรา</h2>
                 
                 <div class="space-y-8">
@@ -111,60 +120,103 @@
                     <div>
                         <h3 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
                             <span class="bg-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0">3</span>
-                            <span data-i18n="vci_type3_title">น้ำมันกันสนิมอุตสาหกรรม (Anti-Rust Oil)</span>
+                            <span data-i18n="vci_type3_title">น้ำมันกันสนิมอุตสาหกรรมและเคมีภัณฑ์ปรับสภาพผิวโลหะ (VCI Oils & Anti-Rust Oils)</span>
                         </h3>
-                        <p class="pl-10 text-slate-600" data-i18n="vci_type3_desc">
-                            น้ำมันเคลือบป้องกันสนิมคุณภาพเยี่ยม ช่วยเคลือบผิวโลหะเพื่อป้องกันความชื้นและการเกิดออกซิเดชัน เหมาะสำหรับงานพักผิวชิ้นงานระหว่างรอประกอบหรือเก็บรักษาในระยะยาว
-                        </p>
+                        <div class="pl-10 space-y-5 text-slate-600">
+                            <p data-i18n="vci_type3_desc">
+                                โซลูชันการปกป้องและดูแลรักษาพื้นผิวโลหะสำหรับภาคอุตสาหกรรม ครอบคลุมตั้งแต่น้ำยาขจัดสนิม น้ำยาล้างคราบน้ำมัน ไปจนถึงน้ำมันเคลือบป้องกันสนิมระยะสั้นและระยะยาว ช่วยยืดอายุการใช้งานของชิ้นส่วนโลหะ เครื่องจักร และลดความเสียหายจากการกัดกร่อนในทุกกระบวนการผลิตและการจัดเก็บ
+                            </p>
+
+                            <!-- Product Types -->
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="font-bold text-slate-800 mb-3" data-i18n="vci_type3_prod_title">ประเภทผลิตภัณฑ์ (Anti-Rust & Surface Treatment Products)</h4>
+                                <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                                    <li data-i18n="vci_type3_p1"><strong>น้ำยาขจัดสนิมสูตรน้ำ (Rust Remover - Water-Based):</strong> น้ำยาล้างสนิมประสิทธิภาพสูง สูตรน้ำ ไม่มีกลิ่นฉุน ปลอดภัยต่อผู้ใช้งานและเป็นมิตรต่อสิ่งแวดล้อม</li>
+                                    <li data-i18n="vci_type3_p2"><strong>น้ำยาป้องกันสนิมระยะกลาง (Rust Protection - Medium & Long Term):</strong> สารเคลือบป้องกันการเกิดสนิมสำหรับงานพักผิวชิ้นงานหรือจัดเก็บในระยะเวลา <strong>ไม่เกิน 6 เดือน</strong></li>
+                                    <li data-i18n="vci_type3_p3"><strong>น้ำมันกันสนิมระยะยาว (Rust Oil - Long-Term Anti-Rust):</strong> น้ำมันเคลือบป้องกันสนิมสูตรเข้มข้น ให้การปกป้องพื้นผิวโลหะได้อย่างยาวนาน <strong>มากกว่า 1 ปีขึ้นไป</strong> เหมาะสำหรับการจัดเก็บระยะยาวและการขนส่งทางเรือ</li>
+                                    <li data-i18n="vci_type3_p4"><strong>น้ำยาล้างคราบไขมันและทำความสะอาด (Degreaser / Oil Cleaner / Ultrasonic Cleaner):</strong> น้ำยาขจัดคราบน้ำมัน จาระบี และสิ่งสกปรกบนพื้นผิวชิ้นงาน รองรับการใช้งานร่วมกับเครื่องล้างอัลตราโซนิก (Ultrasonic)</li>
+                                </ul>
+                            </div>
+
+                            <!-- Applications -->
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="font-bold text-slate-800 mb-2" data-i18n="vci_type3_app_title">ขอบเขตการใช้งานในกระบวนการอุตสาหกรรม (Applications)</h4>
+                                <p class="text-sm md:text-base mb-3" data-i18n="vci_type3_app_desc">ผลิตภัณฑ์ของเราออกแบบมาเพื่อรองรับกระบวนการผลิตและปรับสภาพพื้นผิวที่หลากหลาย ได้แก่:</p>
+                                <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                                    <li data-i18n="vci_type3_app1"><strong>งานทำความสะอาดและเตรียมผิว:</strong> Cleaning, Sandblasting (งานพ่นทราย), Degreasing, Ultrasonic Cleaning</li>
+                                    <li data-i18n="vci_type3_app2"><strong>งานขึ้นรูปและแปรรูปโลหะ:</strong> Mechanical Processing (งานกลึง/กัด), Stamping Forming (งานปั๊มขึ้นรูป), Grinding Polishing (งานเจียรและขัดเงา)</li>
+                                    <li data-i18n="vci_type3_app3"><strong>งานเคลือบผิวและป้องกัน:</strong> Passivation Membrane, Spraying Coating, Electrophoresis Etching, Rust Prevention & Rust Removal</li>
+                                    <li data-i18n="vci_type3_app4"><strong>งานเฉพาะทางอื่นๆ:</strong> Glass Processing (งานแปรรูปกระจก), Anti-Static (งานป้องกันไฟฟ้าสถิต), Deplating / Paint Removal (งานลอกสี/ลอกผิวเคลือบ) และ Wastewater Treatment (ระบบบำบัดน้ำเสีย)</li>
+                                </ul>
+                            </div>
+
+                            <!-- Packaging Sizes -->
+                            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100">
+                                <h4 class="font-bold text-slate-800 mb-2" data-i18n="vci_type3_pack_title">ขนาดบรรจุภัณฑ์ที่มีให้บริการ (Packaging Sizes)</h4>
+                                <p class="text-sm md:text-base" data-i18n="vci_type3_pack_desc">รองรับทุกขนาดการใช้งาน ตั้งแต่การทดสอบในห้องปฏิบัติการไปจนถึงสายการผลิตขนาดใหญ่: <strong>500g / 1kg / 5kg / 25kg / 200L Drum</strong></p>
+                            </div>
+
+                            <p class="text-sm font-medium text-slate-700 border-l-4 border-gold pl-3 py-1 bg-amber-50/50 rounded-r-lg" data-i18n="vci_type3_note">
+                                ต้องการคำแนะนำในการเลือกใช้น้ำมันกันสนิม หรือน้ำยาเตรียมผิวโลหะให้เหมาะกับชิ้นงานของคุณ? ติดต่อทีมงานผู้เชี่ยวชาญเพื่อขอสเปกสินค้า (TDS/MSDS) และขอใบเสนอราคา
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Why Trust Us -->
-            <div class="bg-slate-900 rounded-2xl shadow-xl p-8 md:p-12 mb-12 text-white relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-gold opacity-10 blur-3xl pointer-events-none"></div>
+            <div class="bg-navy-dark rounded-3xl border border-gold/25 shadow-2xl p-8 md:p-12 mb-12 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-gold opacity-15 blur-3xl pointer-events-none"></div>
                 <h2 class="text-2xl font-bold border-l-4 border-gold pl-4 mb-8" data-i18n="vci_why_title">จุดเด่นที่เราได้รับความไว้วางใจจากภาคอุตสาหกรรม</h2>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-gold/40 transition-colors">
                         <i data-lucide="shield-check" class="w-8 h-8 text-gold mb-4"></i>
                         <h4 class="text-lg font-bold mb-2" data-i18n="vci_why1_title">Raw Material คุณภาพสูง</h4>
-                        <p class="text-sm text-gray-300" data-i18n="vci_why1_desc">ใช้วัตถุดิบและ Master Roll นำเข้าจากต่างประเทศ มั่นใจได้ในมาตรฐานความทนทานและการปกป้อง</p>
+                        <p class="text-sm text-slate-300" data-i18n="vci_why1_desc">ใช้วัตถุดิบและ Master Roll นำเข้าจากต่างประเทศ มั่นใจได้ในมาตรฐานความทนทานและการปกป้อง</p>
                     </div>
-                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-gold/40 transition-colors">
                         <i data-lucide="scissors" class="w-8 h-8 text-gold mb-4"></i>
                         <h4 class="text-lg font-bold mb-2" data-i18n="vci_why2_title">บริการตัดแต่งตามความต้องการ</h4>
-                        <p class="text-sm text-gray-300" data-i18n="vci_why2_desc">รองรับการผลิตตามขนาด (Custom Size) ที่ลูกค้าต้องการใช้งานจริง</p>
+                        <p class="text-sm text-slate-300" data-i18n="vci_why2_desc">รองรับการผลิตตามขนาด (Custom Size) ที่ลูกค้าต้องการใช้งานจริง</p>
                     </div>
-                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-gold/40 transition-colors">
                         <i data-lucide="truck" class="w-8 h-8 text-gold mb-4"></i>
                         <h4 class="text-lg font-bold mb-2" data-i18n="vci_why3_title">ส่งมอบรวดเร็ว</h4>
-                        <p class="text-sm text-gray-300" data-i18n="vci_why3_desc">บริการจัดส่งสินค้าถึงมือลูกค้าภายใน 2 สัปดาห์ ช่วยให้สายการผลิตและการขนส่งของคุณดำเนินไปได้อย่างต่อเนื่อง</p>
+                        <p class="text-sm text-slate-300" data-i18n="vci_why3_desc">บริการจัดส่งสินค้าถึงมือลูกค้าภายใน 2 สัปดาห์ ช่วยให้สายการผลิตและการขนส่งของคุณดำเนินไปได้อย่างต่อเนื่อง</p>
                     </div>
                 </div>
             </div>
 
             <!-- CTA -->
             <div class="text-center mb-16">
-                <p class="text-xl font-bold text-slate-900 mb-6" data-i18n="vci_cta_text">ต้องการปรึกษาเรื่องบรรจุภัณฑ์กันสนิม หรือสั่งตัดตามขนาดพิเศษ?</p>
-                <a href="index.html#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-slate-900 bg-gold hover:bg-gold-light transition-all shadow-premium hover:shadow-lg hover:-translate-y-1">
+                <p class="text-xl font-bold text-navy-dark mb-6" data-i18n="vci_cta_text">ต้องการปรึกษาเรื่องบรรจุภัณฑ์กันสนิม หรือสั่งตัดตามขนาดพิเศษ?</p>
+                <a href="index.html#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-navy-dark bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-white transition-all shadow-xl hover:-translate-y-1">
                     <i data-lucide="mail" class="w-5 h-5 mr-2"></i>
                     <span data-i18n="vci_cta_btn">ติดต่อทีมงานฝ่ายขายเพื่อขอตัวอย่างสินค้า / ขอใบเสนอราคา</span>
                 </a>
             </div>
 
-            <!-- Image at the bottom -->
-            <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200">
-                <img src="vci-product.jpg" alt="VCI Products and Custom Packaging" class="w-full h-auto object-cover">
+            <!-- Images at the bottom -->
+            <div class="space-y-6">
+                <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                    <img src="vci-product.jpg" alt="VCI Products and Custom Packaging" class="w-full h-auto object-cover">
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                    <img src="vci-oils.png" alt="VCI Oils & Anti-Rust Oils" class="w-full h-auto object-cover">
+                </div>
             </div>
 
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 py-12 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-gray-400 text-sm" data-i18n="footer_copy">© 2026 OCTO NOTO CO., LTD. All Rights Reserved.</p>
+    <footer class="bg-[#040B1A] py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 bg-white px-3 py-1.5 rounded-xl shadow-sm">
+                <img src="logo.png" alt="OCTO NOTO Logo" class="h-8 w-auto object-contain">
+            </div>
+            <p class="text-slate-400 text-sm" data-i18n="footer_copy">© 2026 OCTO NOTO CO., LTD. All Rights Reserved.</p>
         </div>
     </footer>
 

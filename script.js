@@ -184,12 +184,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.body.appendChild(lightbox);
 
-    // Target all images except logos and QR codes
-    const zoomableImages = document.querySelectorAll('img:not([src="logo.png"]):not([src="catalogue-qr.jpg"]):not([src="line-qr.jpg"])');
+    // Target all product images except logos, QR codes, and editorial photos marked data-no-zoom
+    const zoomableImages = document.querySelectorAll('img:not([src="logo.png"]):not([src="catalogue-qr.jpg"]):not([src="line-qr.jpg"]):not([data-no-zoom="true"])');
     
     zoomableImages.forEach(img => {
-        img.classList.add('cursor-zoom-in', 'transition-transform', 'hover:opacity-90');
+        img.classList.add('cursor-zoom-in', 'transition-transform', 'hover:opacity-95');
         img.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
             lightboxImg.src = img.src;
             lightbox.classList.remove('hidden');

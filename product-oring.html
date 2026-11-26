@@ -11,9 +11,14 @@
             theme: {
                 extend: {
                     colors: {
+                        navy: {
+                            DEFAULT: '#0B1B3D',
+                            dark: '#07122B',
+                            light: '#1A2F5A'
+                        },
                         gold: {
-                            DEFAULT: '#C5A059',
-                            light: '#D4B87C',
+                            DEFAULT: '#D4AF37',
+                            light: '#E5C158',
                             dark: '#A68241'
                         }
                     },
@@ -24,17 +29,17 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body { font-family: 'Inter', 'Sarabun', sans-serif; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold selection:text-navy-dark">
 
     <!-- Navbar -->
-    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" id="navbar">
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
                 <!-- Logo -->
@@ -45,40 +50,43 @@
                 </div>
                 
                 <div class="flex items-center space-x-6">
-                    <a href="index.html" class="text-slate-600 hover:text-gold transition-colors font-medium flex items-center gap-2">
+                    <a href="index.html" class="text-slate-700 hover:text-navy transition-colors font-semibold flex items-center gap-2">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         <span data-i18n="back_home">กลับสู่หน้าหลัก</span>
                     </a>
                     
                     <!-- Language Switcher -->
-                    <div class="flex items-center bg-gray-100 rounded-full p-1 border border-gray-200">
+                    <div class="flex items-center bg-slate-100 rounded-full p-1 border border-slate-200">
                         <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all active-lang" data-lang="en">EN</button>
-                        <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all text-gray-500" data-lang="th">TH</button>
+                        <button class="lang-btn px-3 py-1 rounded-full text-sm font-semibold transition-all text-slate-500" data-lang="th">TH</button>
                     </div>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="pt-32 pb-20">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Header -->
-            <div class="mb-12 text-center">
-                <div class="inline-flex items-center justify-center p-4 bg-slate-100 rounded-full mb-6">
-                    <i data-lucide="settings" class="w-10 h-10 text-gold"></i>
-                </div>
-                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight mb-6" data-i18n="oring_title">
-                    โอริง ปะเก็น และซีลอุตสาหกรรมเกรดพรีเมียม ตอบโจทย์ทุกการใช้งานในระบบไฮดรอลิก นิวเมติกส์ และเครื่องจักรกลหนัก
-                </h1>
-                <p class="text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto" data-i18n="oring_intro">
-                    คัดสรรวัสดุยางคุณภาพสูงทนทานต่อสารเคมี ความร้อน และแรงดันสูง รองรับความต้องการเฉพาะของภาคอุตสาหกรรม
-                </p>
+    <!-- Dark Navy Hero Banner -->
+    <section class="bg-navy-dark text-white pt-32 pb-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center justify-center p-4 bg-gold/15 border border-gold/40 rounded-2xl mb-6">
+                <i data-lucide="settings" class="w-10 h-10 text-gold"></i>
             </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-6" data-i18n="oring_title">
+                โอริง ปะเก็น และซีลอุตสาหกรรมเกรดพรีเมียม ตอบโจทย์ทุกการใช้งานในระบบไฮดรอลิก นิวเมติกส์ และเครื่องจักรกลหนัก
+            </h1>
+            <p class="text-lg text-slate-200 leading-relaxed max-w-3xl mx-auto" data-i18n="oring_intro">
+                คัดสรรวัสดุยางคุณภาพสูงทนทานต่อสารเคมี ความร้อน และแรงดันสูง รองรับความต้องการเฉพาะของภาคอุตสาหกรรม
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="-mt-12 pb-20 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <!-- Products & Services Types -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12 mb-12">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 md:p-12 mb-12">
                 <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-gold pl-4 mb-8" data-i18n="oring_types_title">ประเภทผลิตภัณฑ์อุตสาหกรรม</h2>
                 
                 <div class="space-y-8">
@@ -118,40 +126,40 @@
             </div>
 
             <!-- Why Trust Us -->
-            <div class="bg-slate-900 rounded-2xl shadow-xl p-8 md:p-12 mb-12 text-white relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-gold opacity-10 blur-3xl pointer-events-none"></div>
+            <div class="bg-navy-dark rounded-3xl border border-gold/25 shadow-2xl p-8 md:p-12 mb-12 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-gold opacity-15 blur-3xl pointer-events-none"></div>
                 <h2 class="text-2xl font-bold border-l-4 border-gold pl-4 mb-8" data-i18n="oring_why_title">จุดเด่นและบริการของเรา</h2>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-gold/40 transition-colors">
                         <i data-lucide="shield" class="w-8 h-8 text-gold mb-4"></i>
                         <h4 class="text-lg font-bold mb-2" data-i18n="oring_why1_title">วัสดุมาตรฐานอุตสาหกรรม</h4>
-                        <p class="text-sm text-gray-300" data-i18n="oring_why1_desc">เลือกใช้วัสดุที่ทนทานต่อการสึกหรอ น้ำมัน สารเคมี และสภาพอากาศที่รุนแรง</p>
+                        <p class="text-sm text-slate-300" data-i18n="oring_why1_desc">เลือกใช้วัสดุที่ทนทานต่อการสึกหรอ น้ำมัน สารเคมี และสภาพอากาศที่รุนแรง</p>
                     </div>
-                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-gold/40 transition-colors">
                         <i data-lucide="scissors" class="w-8 h-8 text-gold mb-4"></i>
                         <h4 class="text-lg font-bold mb-2" data-i18n="oring_why2_title">บริการจัดหาและตัดตามสเปก</h4>
-                        <p class="text-sm text-gray-300" data-i18n="oring_why2_desc">รองรับการจัดหาโอริงและปะเก็นตามขนาดมาตรฐาน (AS568, JIS) หรือตัดตามแบบพิมพ์เขียวและตัวอย่างของลูกค้า</p>
+                        <p class="text-sm text-slate-300" data-i18n="oring_why2_desc">รองรับการจัดหาโอริงและปะเก็นตามขนาดมาตรฐาน (AS568, JIS) หรือตัดตามแบบพิมพ์เขียวและตัวอย่างของลูกค้า</p>
                     </div>
-                    <div class="bg-white/5 p-6 rounded-xl border border-white/10">
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/10 hover:border-gold/40 transition-colors">
                         <i data-lucide="clock" class="w-8 h-8 text-gold mb-4"></i>
                         <h4 class="text-lg font-bold mb-2" data-i18n="oring_why3_title">บริการจัดส่งรวดเร็ว</h4>
-                        <p class="text-sm text-gray-300" data-i18n="oring_why3_desc">สนับสนุนการซ่อมบำรุงและสายการผลิตของคุณให้ดำเนินต่อไปได้อย่างไม่สะดุด</p>
+                        <p class="text-sm text-slate-300" data-i18n="oring_why3_desc">สนับสนุนการซ่อมบำรุงและสายการผลิตของคุณให้ดำเนินต่อไปได้อย่างไม่สะดุด</p>
                     </div>
                 </div>
             </div>
 
             <!-- CTA -->
             <div class="text-center mb-16">
-                <p class="text-xl font-bold text-slate-900 mb-6" data-i18n="oring_cta_text">กำลังมองหาโอริง ปะเก็น หรือซีลสเปกพิเศษสำหรับเครื่องจักรของคุณอยู่ใช่ไหม?</p>
-                <a href="index.html#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-slate-900 bg-gold hover:bg-gold-light transition-all shadow-premium hover:shadow-lg hover:-translate-y-1">
+                <p class="text-xl font-bold text-navy-dark mb-6" data-i18n="oring_cta_text">กำลังมองหาโอริง ปะเก็น หรือซีลสเปกพิเศษสำหรับเครื่องจักรของคุณอยู่ใช่ไหม?</p>
+                <a href="index.html#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-xl text-navy-dark bg-gradient-to-r from-gold to-gold-light hover:from-gold-light hover:to-white transition-all shadow-xl hover:-translate-y-1">
                     <i data-lucide="mail" class="w-5 h-5 mr-2"></i>
                     <span data-i18n="oring_cta_btn">ติดต่อทีมงานวิศวกรฝ่ายขายเพื่อสอบถามสต็อกสินค้าและขนาดพิเศษ</span>
                 </a>
             </div>
 
             <!-- Image at the bottom -->
-            <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
                 <img src="oring-product.jpg" alt="Industrial O-Rings, Gaskets, & Seals" class="w-full h-auto object-cover">
             </div>
 
@@ -159,9 +167,12 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 py-12 border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-gray-400 text-sm" data-i18n="footer_copy">© 2026 OCTO NOTO CO., LTD. All Rights Reserved.</p>
+    <footer class="bg-[#040B1A] py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 bg-white px-3 py-1.5 rounded-xl shadow-sm">
+                <img src="logo.png" alt="OCTO NOTO Logo" class="h-8 w-auto object-contain">
+            </div>
+            <p class="text-slate-400 text-sm" data-i18n="footer_copy">© 2026 OCTO NOTO CO., LTD. All Rights Reserved.</p>
         </div>
     </footer>
 

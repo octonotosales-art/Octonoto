@@ -7,15 +7,15 @@ html {
 
 /* Navbar active states and styling */
 .active-lang {
-    background-color: #1E2A3A;
-    color: white !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    background: linear-gradient(135deg, #07122B 0%, #0B1B3D 100%);
+    color: #D4AF37 !important;
+    box-shadow: 0 2px 6px rgba(7, 18, 43, 0.25);
 }
 
 .scrolled-nav {
-    background-color: rgba(255, 255, 255, 0.95) !important;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px -4px rgba(7, 18, 43, 0.08);
 }
 
 /* Animations */
@@ -34,9 +34,22 @@ html {
     animation: fadeInUp 0.8s ease-out forwards;
 }
 
+/* Modern gold border glow on dark cards */
+.card-dark-modern {
+    background: linear-gradient(180deg, rgba(15, 29, 61, 0.92) 0%, rgba(7, 18, 43, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dark-modern:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.75);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.55), 0 0 24px -6px rgba(212, 175, 55, 0.22);
+}
+
 /* Language specific font adjustments */
 .lang-th {
-    font-family: 'Prompt', sans-serif !important;
+    font-family: 'Prompt', 'Sarabun', sans-serif !important;
 }
 
 .lang-en {
